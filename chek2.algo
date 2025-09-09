@@ -1,0 +1,44 @@
+ALGORITHM Problem2
+VAR
+    V1 : ARRAY[4] OF INTEGER := [3, 1, 7, 9];
+    V2 : ARRAY[5] OF INTEGER := [2, 4, 1, 9, 3];
+    result : INTEGER;
+
+PROCEDURE SumNotCommon(VAR total : INTEGER, 
+                       arr1 : ARRAY OF INTEGER, size1 : INTEGER, 
+                       arr2 : ARRAY OF INTEGER, size2 : INTEGER)
+VAR
+    i, j : INTEGER;
+    found : BOOLEAN;
+BEGIN
+    total := 0;
+
+    FOR i FROM 0 TO size1 - 1 DO
+        found := FALSE;
+        FOR j FROM 0 TO size2 - 1 DO
+            IF arr1[i] = arr2[j] THEN
+                found := TRUE;
+            END_IF
+        END_FOR
+        IF NOT found THEN
+            total := total + arr1[i];
+        END_IF
+    END_FOR
+
+    FOR i FROM 0 TO size2 - 1 DO
+        found := FALSE;
+        FOR j FROM 0 TO size1 - 1 DO
+            IF arr2[i] = arr1[j] THEN
+                found := TRUE;
+            END_IF
+        END_FOR
+        IF NOT found THEN
+            total := total + arr2[i];
+        END_IF
+    END_FOR
+END_PROCEDURE
+
+BEGIN
+    SumNotCommon(result, V1, 4, V2, 5);
+    Write("Sum of not common elements: ", result);  
+END_ALGORITHM
